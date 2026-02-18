@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta RedSegura - 57 Votos</title>
+    <style>
+        :root { --verde: #2ecc71; --negro: #0a0a0a; --gris: #1a1a1a; }
+        body {
+            margin: 0; padding: 0; background-color: var(--negro); color: #fff;
+            font-family: 'Arial', sans-serif; overflow-x: hidden;
+        }
+
+        /* Animación de Balones */
+        .ball { position: fixed; top: -50px; font-size: 25px; animation: fall linear infinite; z-index: 0; opacity: 0.5; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        .container {
+            position: relative; z-index: 10; width: 92%; max-width: 420px;
+            margin: 30px auto; background: rgba(15, 15, 15, 0.98);
+            border: 1px solid var(--verde); border-radius: 20px; padding: 20px;
+            box-shadow: 0 0 25px rgba(46, 204, 113, 0.2);
+        }
+
+        h1 { color: var(--verde); text-align: center; font-size: 1.4rem; text-transform: uppercase; margin-bottom: 25px; }
+        .question { margin-bottom: 18px; border-bottom: 1px solid #222; padding-bottom: 12px; }
+        p { font-size: 0.9rem; margin-bottom: 10px; font-weight: bold; color: #eee; }
+
+        .options label {
+            display: block; background: var(--gris); padding: 10px; margin-bottom: 6px;
+            border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 0.85rem;
+            border: 1px solid #333;
+        }
+        .options input { margin-right: 8px; accent-color: var(--verde); }
+
+        button {
+            width: 100%; padding: 14px; background: var(--verde); border: none;
+            color: #000; font-weight: bold; border-radius: 8px; cursor: pointer;
+            font-size: 0.95rem; margin-top: 10px; text-transform: uppercase;
+        }
+
+        /* Resultados */
+        #results { display: none; margin-top: 15px; }
+        .bar-container { background: #222; border-radius: 4px; margin: 8px 0; height: 22px; position: relative; border: 1px solid #333; }
+        .bar { background: var(--verde); height: 100%; width: 0%; transition: width 1.2s ease-out; }
+        .bar-text { position: absolute; right: 8px; top: 2px; font-size: 0.75rem; color: #fff; font-weight: bold; }
+        .label-result { text-align: left; font-size: 0.8rem; margin-top: 12px; color: #ccc; }
+    </style>
+</head>
+<body>
+
+    <div id="rain"></div>
+
+    <div class="container">
+        <div id="survey-form">
+            <h1>📊 RedSegura: Sondeo</h1>
+            
+            <div class="question">
+                <p>1. ¿Nivel de importancia del proyecto?</p>
+                <div class="options">
+                    <label><input type="radio" name="q1"> Urgente</label>
+                    <label><input type="radio" name="q1"> Necesaria</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>2. ¿Has presenciado balones en la calle?</p>
+                <div class="options">
+                    <label><input type="radio" name="q2"> Sí</label>
+                    <label><input type="radio" name="q2"> No</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>3. ¿Te sientes inseguro jugando sin red?</p>
+                <div class="options">
+                    <label><input type="radio" name="q3"> Sí</label>
+                    <label><input type="radio" name="q3"> No</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>4. ¿Has cooperado para reponer balones?</p>
+                <div class="options">
+                    <label><input type="radio" name="q4"> Sí</label>
+                    <label><input type="radio" name="q4"> No</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>5. ¿Apoyarías la instalación voluntaria?</p>
+                <div class="options">
+                    <label><input type="radio" name="q5"> Sí</label>
+                    <label><input type="radio" name="q5"> No</label>
+                </div>
+            </div>
+
+            <button onclick="showResults()">Enviar y ver estadísticas</button>
+        </div>
+
+        <div id="results">
+            <h2 style="color:var(--verde); text-align:center; font-size:1.2rem;">📈 Datos de la Comunidad</h2>
+            <p style="text-align:center; font-weight:normal; font-size:0.75rem; color:#888;">Muestra: 57 participantes registrados.</p>
+            
+            <div class="label-result">Consideran que es <b>Urgente</b>:</div>
+            <div class="bar-container"><div class="bar" style="width: 89%"></div><span class="bar-text">51 de 57 (89%)</span></div>
+
+            <div class="label-result">Han visto balones salir a la <b>Calle</b>:</div>
+            <div class="bar-container"><div class="bar" style="width: 79%"></div><span class="bar-text">45 de 57 (79%)</span></div>
+
+            <div class="label-result">Se sienten <b>Inseguros</b> sin protección:</div>
+            <div class="bar-container"><div class="bar" style="width: 63%"></div><span class="bar-text">36 de 57 (63%)</span></div>
+
+            <div class="label-result">Han tenido que <b>Gastar</b> en balones nuevos:</div>
+            <div class="bar-container"><div class="bar" style="width: 72%"></div><span class="bar-text">41 de 57 (72%)</span></div>
+
+            <div class="label-result">Están dispuestos a <b>Ayudar</b>:</div>
+            <div class="bar-container"><div class="bar" style="width: 94%"></div><span class="bar-text">54 de 57 (94%)</span></div>
+
+            <button onclick="location.reload()" style="background:#333; color:#fff; margin-top:15px; font-size:0.8rem;">Volver al formulario</button>
+        </div>
+    </div>
+
+    <script>
+        const rain = document.getElementById('rain');
+        for(let i=0; i<12; i++) {
+            let b = document.createElement('div');
+            b.className = 'ball';
+            b.innerText = '⚽';
+            b.style.left = Math.random()*100 + 'vw';
+            b.style.animationDuration = (Math.random()*3 + 2) + 's';
+            b.style.animationDelay = Math.random()*4 + 's';
+            rain.appendChild(b);
+        }
+
+        function showResults() {
+            document.getElementById('survey-form').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
